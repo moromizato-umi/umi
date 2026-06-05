@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呑み所 うみ｜沖縄市諸見里</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --cream: #f5efe4;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --deep-red: #7a1c2e;
+    --warm-gray: #8a7f74;
+    --paper: #faf6ee;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Noto Serif JP', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── 背景テクスチャ ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── ナビ ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(26,16,8,0.92);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    writing-mode: horizontal-tb;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    opacity: 0.8;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── ヒーロー ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(122,28,46,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #1a1008 0%, #0f0a04 100%);
+    z-index: 1;
+  }
+
+  /* 和柄の波紋 */
+  .seigaiha {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.04;
+    background-image: radial-gradient(circle at 100% 100%, transparent 60%, rgba(201,168,76,1) 60.5%, rgba(201,168,76,1) 63%, transparent 63.5%);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeInUp 1.2s ease both;
+  }
+
+  .hero-kamon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 32px;
+    opacity: 0.7;
+    animation: rotateSlow 30s linear infinite;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #9a7a30 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .hero-ruby {
+    font-size: 0.65rem;
+    letter-spacing: 1.2em;
+    color: var(--warm-gray);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 36px;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 2.2;
+    color: rgba(245,239,228,0.7);
+    letter-spacing: 0.12em;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── セクション共通 ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-en {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto 0;
+  }
+
+  /* ── 仕切り線 ── */
+  .sep {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── メニュー ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 64px;
+  }
+
+  .menu-category h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px dotted rgba(245,239,228,0.1);
+  }
+
+  .menu-item:last-child {
+    border-bottom: none;
+  }
+
+  .menu-name {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+
+  .menu-price {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    white-space: nowrap;
+    margin-left: 16px;
+  }
+
+  .menu-note {
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    margin-top: 20px;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+
+  /* ── 写真プレースホルダー ── */
+  .photos-section { padding-bottom: 60px; }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 260px 200px;
+    gap: 8px;
+  }
+
+  .photo-placeholder {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(201,168,76,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.03) 0%, transparent 100%);
+  }
+
+  .photo-placeholder:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .photo-placeholder:first-child {
+    grid-row: span 2;
+  }
+
+  .photo-icon {
+    font-size: 2rem;
+    opacity: 0.5;
+  }
+
+  .photo-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    margin-top: 16px;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+
+  /* ── 情報 ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .info-block h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .info-row {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dotted rgba(245,239,228,0.08);
+    font-size: 0.88rem;
+  }
+
+  .info-label {
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+    min-width: 80px;
+    font-size: 0.8rem;
+  }
+
+  .info-value {
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+  }
+
+  .info-value a {
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  .info-value a:hover {
+    text-decoration: underline;
+  }
+
+  /* ── 地図 ── */
+  .map-wrap {
+    width: 100%;
+    height: 320px;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(60%) sepia(20%) brightness(0.8);
+  }
+
+  .map-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: linear-gradient(to bottom, rgba(26,16,8,0.15) 0%, transparent 30%, transparent 70%, rgba(26,16,8,0.3) 100%);
+  }
+
+  /* ── フッター ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    margin-bottom: 16px;
+  }
+
+  .footer-sub {
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.3em;
+    margin-bottom: 32px;
+  }
+
+  .footer-copy {
+    font-size: 0.68rem;
+    color: rgba(138,127,116,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── レスポンシブ ── */
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.72rem; }
+
+    section { padding: 70px 24px; }
+
+    .menu-grid { grid-template-columns: 1fr; gap: 36px; }
+
+    .photo-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 180px 180px 180px;
+    }
+    .photo-placeholder:first-child { grid-row: span 1; }
+
+    .info-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ナビ -->
+<nav>
+  <div class="nav-logo">呑み所 うみ</div>
+  <ul class="nav-links">
+    <li><a href="#menu">お品書き</a></li>
+    <li><a href="#photos">店内</a></li>
+    <li><a href="#info">ご案内</a></li>
+  </ul>
+</nav>
+
+<!-- ヒーロー -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="seigaiha"></div>
+
+  <div class="hero-content">
+    <!-- 家紋風SVG -->
+    <svg class="hero-kamon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="38" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="40" cy="40" r="30" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="40" cy="40" r="8" stroke="#c9a84c" stroke-width="0.8" opacity="0.7"/>
+      <line x1="40" y1="2" x2="40" y2="78" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+      <line x1="2" y1="40" x2="78" y2="40" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+      <line x1="13" y1="13" x2="67" y2="67" stroke="#c9a84c" stroke-width="0.5" opacity="0.2"/>
+      <line x1="67" y1="13" x2="13" y2="67" stroke="#c9a84c" stroke-width="0.5" opacity="0.2"/>
+      <circle cx="40" cy="10" r="3" fill="#c9a84c" opacity="0.5"/>
+      <circle cx="40" cy="70" r="3" fill="#c9a84c" opacity="0.5"/>
+      <circle cx="10" cy="40" r="3" fill="#c9a84c" opacity="0.5"/>
+      <circle cx="70" cy="40" r="3" fill="#c9a84c" opacity="0.5"/>
+    </svg>
+
+    <p class="hero-subtitle">沖縄市諸見里 ── 静かな夜に</p>
+    <h1 class="hero-title">うみ</h1>
+    <p class="hero-ruby">NOMI-DOKORO  UMI</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      カウンターに座れば、<br>
+      着物のママが静かにお酌をします。<br>
+      沖縄の夜をゆっくりと。
+    </p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- メニュー -->
+<section id="menu">
+  <div class="section-header">
+    <span class="section-en">MENU</span>
+    <h2 class="section-title">お品書き</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-category">
+      <h3>お飲み物</h3>
+      <div class="menu-item">
+        <span class="menu-name">ビール</span>
+        <span class="menu-price">¥1,000</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-name">日本酒</span>
+        <span class="menu-price">¥1,000</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-name">泡盛</span>
+        <span class="menu-price">¥500</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-name">ボトルキープ</span>
+        <span class="menu-price">¥3,000〜</span>
+      </div>
+      <p class="menu-note">
+        ※ その他のお飲み物はお気軽にお尋ねください。
+      </p>
+    </div>
+
+    <div class="menu-category">
+      <h3>お食事</h3>
+      <div class="menu-item">
+        <span class="menu-name">準備中</span>
+        <span class="menu-price" style="color:var(--warm-gray); font-size:0.8rem;">近日公開</span>
+      </div>
+      <p class="menu-note">
+        ※ 季節のおつまみや<br>
+        小料理をご用意しております。<br>
+        詳細は店頭にてご確認ください。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- 写真 -->
+<section id="photos" class="photos-section">
+  <div class="section-header">
+    <span class="section-en">GALLERY</span>
+    <h2 class="section-title">店内のご紹介</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-placeholder">
+      <div class="photo-icon">🏮</div>
+      <span>店内・メイン写真</span>
+    </div>
+    <div class="photo-placeholder">
+      <div class="photo-icon">🍶</div>
+      <span>カウンター席</span>
+    </div>
+    <div class="photo-placeholder">
+      <div class="photo-icon">🛋️</div>
+      <span>ソファー席</span>
+    </div>
+    <div class="photo-placeholder">
+      <div class="photo-icon">🥃</div>
+      <span>お飲み物</span>
+    </div>
+    <div class="photo-placeholder">
+      <div class="photo-icon">✨</div>
+      <span>夜の外観</span>
+    </div>
+  </div>
+  <p class="photo-note">
+    ※ こちらに実際のお店の写真が入ります。<br>
+    カウンター1席・ソファー2席、最大20名様まで。
+  </p>
+</section>
+
+<div class="sep"></div>
+
+<!-- 情報 -->
+<section id="info">
+  <div class="section-header">
+    <span class="section-en">INFO</span>
+    <h2 class="section-title">ご案内</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-block">
+      <h3>基本情報</h3>
+      <div class="info-row">
+        <span class="info-label">店名</span>
+        <span class="info-value">呑み所 うみ</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">住所</span>
+        <span class="info-value">沖縄県沖縄市<br>諸見里1丁目1-12</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">電話</span>
+        <span class="info-value">準備中</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">営業時間</span>
+        <span class="info-value">18:00〜24:00</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">定休日</span>
+        <span class="info-value">日曜日</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">席数</span>
+        <span class="info-value">カウンター・ソファー席<br>最大20名様</span>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3>アクセス</h3>
+      <div style="position:relative; width:100%;">
+      <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block; border-radius:6px; border:1px solid rgba(201,168,76,0.3);">
+
+        <!-- 背景 -->
+        <rect width="480" height="400" fill="#f2ede4"/>
+
+        <!-- ░░ 街区ブロック ░░ -->
+        <rect x="8"   y="8"   width="130" height="108" rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="8"   y="136" width="130" height="84"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="8"   y="250" width="130" height="82"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="8"   y="348" width="130" height="44"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+
+        <rect x="178" y="8"   width="106" height="108" rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="178" y="136" width="106" height="84"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="178" y="250" width="106" height="82"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="178" y="348" width="106" height="44"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+
+        <rect x="304" y="8"   width="64"  height="108" rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="304" y="136" width="64"  height="84"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="304" y="250" width="40"  height="82"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+
+        <rect x="432" y="8"   width="40"  height="108" rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="432" y="136" width="40"  height="84"  rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+        <rect x="432" y="250" width="40"  height="144" rx="4" fill="#e6e0d2" stroke="#ccc4b0" stroke-width="0.8"/>
+
+        <!-- ░░ 道路 ░░ -->
+
+        <!-- 横（北）y=126 -->
+        <rect x="0" y="119" width="480" height="15" fill="#d8d0be"/>
+        <rect x="0" y="122" width="480" height="9"  fill="#e0d8c8"/>
+
+        <!-- 横メイン（諸見里通り）y=242 -->
+        <rect x="0" y="234" width="480" height="18" fill="#ccc4b0"/>
+        <rect x="0" y="237" width="480" height="12" fill="#d8d0be"/>
+        <line x1="0" y1="243" x2="370" y2="243" stroke="white" stroke-width="0.8" stroke-dasharray="14,10" opacity="0.5"/>
+
+        <!-- 横（南）y=340 -->
+        <rect x="0" y="334" width="480" height="12" fill="#d8d0be"/>
+        <rect x="0" y="337" width="480" height="6"  fill="#e0d8c8"/>
+
+        <!-- 縦（お店通り）x=162 -->
+        <rect x="154" y="0" width="16" height="400" fill="#d8d0be"/>
+        <rect x="157" y="0" width="10" height="400" fill="#e0d8c8"/>
+
+        <!-- 縦（右）x=296 -->
+        <rect x="289" y="0" width="13" height="400" fill="#d8d0be"/>
+        <rect x="292" y="0" width="7"  height="400" fill="#e0d8c8"/>
+
+        <!-- ░░ 国道330号（斜め右端）░░ -->
+        <!-- 上端(408,0)→下端(450,400) -->
+        <polygon points="398,0 422,0 464,400 440,400" fill="#c4b89a"/>
+        <polygon points="403,0 418,0 460,400 445,400" fill="#cec2aa"/>
+        <line x1="411" y1="0" x2="453" y2="400" stroke="white" stroke-width="1" stroke-dasharray="16,12" opacity="0.5"/>
+        <!-- 330バッジ -->
+        <rect x="404" y="20" width="36" height="18" rx="3" fill="#3a6e3a" stroke="white" stroke-width="1.2"/>
+        <text x="422" y="32" text-anchor="middle" fill="white" font-size="9" font-family="sans-serif" font-weight="bold">330</text>
+        <text x="422" y="50" text-anchor="middle" fill="#666" font-size="6.5" font-family="sans-serif">国道330号</text>
+
+        <!-- ░░ 園田交差点（330号線上 x=437, y=243）░░ -->
+        <circle cx="437" cy="243" r="12" fill="none" stroke="#998870" stroke-width="2"/>
+        <circle cx="437" cy="243" r="4"  fill="#998870" opacity="0.4"/>
+        <rect x="344" y="225" width="72" height="14" rx="3" fill="white" stroke="#bbb0a0" stroke-width="0.8" opacity="0.92"/>
+        <text x="380" y="235" text-anchor="middle" fill="#555" font-size="7.5" font-family="sans-serif" font-weight="bold">園田交差点</text>
+
+        <!-- ░░ ランドマーク ░░ -->
+
+        <!-- ① ホテルグランアリーナ（北・中ブロック）→ (231, 58) -->
+        <rect x="178" y="8" width="106" height="108" rx="4" fill="#daeaf5" stroke="#7aabcc" stroke-width="1.8"/>
+        <rect x="202" y="32" width="54" height="60" rx="2" fill="#7aabcc" opacity="0.5"/>
+        <rect x="208" y="24" width="42" height="13" rx="2" fill="#7aabcc" opacity="0.65"/>
+        <rect x="209" y="42" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="221" y="42" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="233" y="42" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="209" y="54" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="221" y="54" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="233" y="54" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="209" y="66" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="221" y="66" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <rect x="233" y="66" width="7" height="6" rx="1" fill="white" opacity="0.9"/>
+        <text x="231" y="98"  text-anchor="middle" fill="#2a6a8a" font-size="8"   font-family="sans-serif" font-weight="bold">ホテル</text>
+        <text x="231" y="110" text-anchor="middle" fill="#2a6a8a" font-size="7.5" font-family="sans-serif">グランアリーナ</text>
+
+        <!-- ② 島じょ〜ぐ〜（北西・左上ブロック）→ (73, 178) -->
+        <rect x="8" y="136" width="130" height="84" rx="4" fill="#fff4e8" stroke="#e09040" stroke-width="1.8"/>
+        <ellipse cx="52" cy="170" rx="13" ry="17" fill="#e04018" opacity="0.82"/>
+        <line x1="52" y1="153" x2="52" y2="146" stroke="#888" stroke-width="2"/>
+        <line x1="52" y1="187" x2="52" y2="194" stroke="#888" stroke-width="2"/>
+        <text x="52" y="174" text-anchor="middle" fill="white" font-size="9" font-family="serif" font-weight="bold">酒</text>
+        <text x="86" y="163" fill="#b85010" font-size="8"   font-family="sans-serif" font-weight="bold">島じょ〜ぐ〜</text>
+        <text x="86" y="176" fill="#b85010" font-size="7"   font-family="sans-serif">居酒屋</text>
+        <text x="86" y="189" fill="#b85010" font-size="6.5" font-family="sans-serif">（北西 徒歩3分）</text>
+
+        <!-- ③ セブンイレブン（少し右に移動）cx=380 y=264 -->
+        <rect x="345" y="264" width="70" height="62" rx="4" fill="#fff0f0" stroke="#cc2222" stroke-width="1.5"/>
+        <rect x="351" y="270" width="58" height="11" rx="2" fill="#cc2222" opacity="0.88"/>
+        <text x="380" y="279" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif" font-weight="bold">7-Eleven</text>
+        <rect x="357" y="281" width="46" height="24" rx="1" fill="#cc2222" opacity="0.08" stroke="#cc2222" stroke-width="0.8"/>
+        <rect x="369" y="285" width="12" height="20" rx="1" fill="#ddd" opacity="0.6"/>
+        <text x="380" y="312" text-anchor="middle" fill="#aa1111" font-size="7" font-family="sans-serif" font-weight="bold">セブンイレブン</text>
+        <text x="380" y="322" text-anchor="middle" fill="#aa1111" font-size="6" font-family="sans-serif">諸見里1丁目店</text>
+
+        <!-- ░░ お店マーカー：右ブロック内（さらに1ブロック右）cx=335 ░░ -->
+        <!-- 影 -->
+        <ellipse cx="335" cy="224" rx="11" ry="4" fill="rgba(0,0,0,0.15)"/>
+        <!-- ピン -->
+        <path d="M335 178 C324 178 315 187 315 197 C315 212 335 228 335 228 C335 228 355 212 355 197 C355 187 346 178 335 178Z"
+              fill="#c0392b" stroke="white" stroke-width="2.5"/>
+        <circle cx="335" cy="196" r="7"   fill="white"/>
+        <circle cx="335" cy="196" r="3.5" fill="#c0392b"/>
+
+        <!-- 吹き出し（左に出す） -->
+        <rect x="272" y="155" width="110" height="20" rx="4" fill="rgba(122,28,46,0.93)" stroke="#c9a84c" stroke-width="1.3"/>
+        <polygon points="335,175 329,175 341,175" fill="rgba(122,28,46,0.93)"/>
+        <text x="327" y="169" text-anchor="middle" fill="#e8d08a" font-size="9.5" font-family="serif" font-weight="bold" letter-spacing="1.5">呑み所 うみ</text>
+
+        <!-- ░░ 道路名 ░░ -->
+        <text x="310" y="232" text-anchor="middle" fill="#887760" font-size="7" font-family="sans-serif">諸見里通り</text>
+
+        <!-- ░░ 方位 ░░ -->
+        <g transform="translate(450,358)">
+          <circle r="20" fill="white" stroke="#bbb0a0" stroke-width="1.2" opacity="0.95"/>
+          <polygon points="0,-13 -4.5,-3 4.5,-3" fill="#c0392b"/>
+          <polygon points="0,13 -4.5,3 4.5,3" fill="#ccc"/>
+          <text x="0" y="-15" text-anchor="middle" fill="#c0392b" font-size="8.5" font-family="sans-serif" font-weight="bold">N</text>
+        </g>
+
+        <!-- ░░ スケール ░░ -->
+        <line x1="12" y1="390" x2="78" y2="390" stroke="#888" stroke-width="1.5"/>
+        <line x1="12" y1="386" x2="12" y2="394" stroke="#888" stroke-width="1.5"/>
+        <line x1="78" y1="386" x2="78" y2="394" stroke="#888" stroke-width="1.5"/>
+        <text x="45" y="384" text-anchor="middle" fill="#888" font-size="7" font-family="sans-serif">約200m</text>
+
+        <!-- ░░ 外枠 ░░ -->
+        <rect x="1" y="1" width="478" height="398" fill="none" stroke="#c8bfa8" stroke-width="1.5" rx="4"/>
+      </svg>
+      </div>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=26.3301269,127.7945781"
+        target="_blank"
+        rel="noopener"
+        style="display:inline-block; margin-top:12px; font-size:0.75rem; color:var(--gold); letter-spacing:0.1em; text-decoration:none; opacity:0.8;"
+      >▶ Google マップで開く</a>
+    </div>
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-logo">うみ</div>
+  <p class="footer-sub">呑み所 うみ ── 沖縄市諸見里</p>
+  <p class="footer-copy">© 呑み所 うみ. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
